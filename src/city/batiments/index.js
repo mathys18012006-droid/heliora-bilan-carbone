@@ -33,7 +33,7 @@ export function creerBatiments(app) {
     vertexColors: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
   });
 
-  const registre = { batiments: [], cheminees: [], parZone: {} };
+  const registre = { batiments: [], cheminees: [], places: [], parZone: {} };
   const fenetres = [], arbres = [];
 
   ZONES.forEach((zone, k) => {
@@ -52,6 +52,7 @@ export function creerBatiments(app) {
     arbres.push(...ctx.arbres);
     registre.batiments.push(...ctx.batiments);
     registre.cheminees.push(...ctx.cheminees);
+    registre.places.push(...ctx.places);
     registre.parZone[zone.id] = { maillage: corps, batiments: ctx.batiments };
   });
 

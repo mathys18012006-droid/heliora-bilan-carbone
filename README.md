@@ -25,6 +25,18 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 | 4 | Université | Campus universitaire (sud-ouest) | vert |
 | 5 | Alimentation, déchets et services publics | Mairie, incinérateur, énergie et parc éolien (sud-est) | violet |
 
+## La ville vivante
+
+- **Horloge** : la journée démarre à 8 h ; 1 heure à Héliora dure 15 secondes.
+- **Trafic** : le nombre de voitures, de vélos et de piétons respecte les parts modales de la fiche
+  (voiture 35 %, transports en commun 25 %, marche 30 %, vélo 10 %), multipliées par l'affluence de l'heure
+  (pointes à 8 h et 18 h, rues presque vides la nuit). Le panneau en bas à gauche affiche ces chiffres en direct.
+- **Destinations selon l'heure** : étudiants vers le campus le matin, clients vers le centre commercial
+  l'après-midi, retour vers le quartier résidentiel le soir.
+- **Tram A et B** : rames de 3 modules qui s'arrêtent à chaque station (pas de service de 0 h 30 à 5 h).
+- **Bus 1, 2 et 3** : arrêts aux abribus, à la couleur de leur ligne.
+- **Parkings** : le remplissage suit l'heure (centre commercial plein l'après-midi, parking relais en journée).
+
 ## Arborescence
 
 - `index.html` : page principale
@@ -33,6 +45,7 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 - `src/city/layout.js` : plan de la ville (quartiers, routes, tram, bus)
 - `src/city/` : dessin du terrain, des routes, du tram, des quartiers, des étiquettes
 - `src/city/batiments/` : bâtiments de chaque quartier (un fichier par groupe), fenêtres et arbres
+- `src/agents/` : trafic et habitants (voitures, vélos, piétons, trams, bus, stationnement)
 - `src/scene/` : moteur de rendu (caméra, lumières, boucle d'animation)
-- `src/core/` : outils (géométrie, réglage de qualité)
+- `src/core/` : outils (géométrie, horloge de la ville, réglage de qualité)
 - `vendor/three/` : Three.js r187 (licence MIT)

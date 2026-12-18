@@ -7,6 +7,9 @@ import { creerQuartiers } from './city/quartiers.js';
 import { creerEtiquettes } from './city/etiquettes.js';
 import { creerBatiments } from './city/batiments/index.js';
 import { creerBarre } from './ui/barre.js';
+import { creerAgents } from './agents/index.js';
+import { creerLegendeTrafic } from './ui/legende-trafic.js';
+import { temps } from './core/temps.js';
 
 document.getElementById('message-lancement')?.remove();
 
@@ -17,7 +20,11 @@ creerTram(app.scene);
 app.quartiers = creerQuartiers(app.scene);
 app.batiments = creerBatiments(app);
 app.etiquettes = creerEtiquettes(app);
+app.agents = creerAgents(app);
+app.temps = temps;
+app.surMiseAJour((dt) => temps.avancer(dt));
 creerBarre(app);
+creerLegendeTrafic(app.agents);
 
 // Accès depuis la console du navigateur, pratique pour déboguer.
 window.heliora = app;

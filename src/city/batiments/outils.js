@@ -35,6 +35,7 @@ export function creerChantier(zone, graine) {
     batiments: [],            // registre
     cheminees: [],            // { x, z, y, type }
     occupe: [],               // emprises (pour ne pas planter d'arbre dans un mur)
+    places: [],               // places de stationnement { x, z, angle }
     rnd: aleatoire(graine),
   };
 }
@@ -147,7 +148,11 @@ export function parking(ctx, x0, z0, x1, z1, opts = {}) {
     for (const zr of [z, z + prof + allee]) {
       for (let x = x0 + 1; x + largeur <= x1 - 1; x += largeur) {
         ctx.sol.rect(x - 0.06, zr, x + 0.06, zr + prof, SOL + 0.06, blanc);
-        places++;
+        if (x + largeur * 2 <= x1 - 1 + 0.01) {
+          // voiture garée face à l'allée
+          ctx.places.push({ x: x + largeur / 2, z: zr + prof / 2, angle: zr === z ? -Math.PI / 2 : Math.PI / 2, zone: ctx.zone, parking: opts.nom || null });
+          places++;
+        }
       }
     }
   }

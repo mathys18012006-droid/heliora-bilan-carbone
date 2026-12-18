@@ -85,3 +85,17 @@ body { font-family: var(--police); color: var(--texte); font-size: 18px; }
   background: rgba(255, 255, 255, 0.94); color: #111; border-left: 5px solid var(--couleur);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); white-space: nowrap;
 }
+
+/* --- Panneaux --- */
+.panneau {
+  position: fixed; background: var(--fond); border-radius: var(--rayon);
+  padding: 14px 18px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); z-index: 5;
+}
+.panneau h2 { margin: 0 0 8px; font-size: 19px; }
+.panneau-trafic { left: 16px; bottom: 16px; width: 330px; }
+.ligne-mode { display: grid; grid-template-columns: 18px 1fr auto 52px; align-items: center; gap: 10px; font-size: 18px; padding: 3px 0; }
+.ligne-mode .pastille { width: 16px; height: 16px; border-radius: 4px; background: var(--couleur); }
+.ligne-mode .part { font-weight: 700; }
+.ligne-mode .nombre { text-align: right; color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.panneau .note { margin: 8px 0 0; font-size: 13px; color: var(--texte-doux); line-height: 1.35; }
+#barre .horloge { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
