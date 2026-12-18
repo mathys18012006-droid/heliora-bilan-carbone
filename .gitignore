@@ -1,0 +1,37 @@
+# --- Fichiers système ---
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Dossiers d'éditeurs ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.claude/
+
+# --- Fichiers temporaires ---
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+~$*
+*.log
+__pycache__/
+node_modules/
+
+# --- Secrets : ne jamais versionner ---
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# --- Documents de cours (non publiés dans le dépôt public) ---
+4- Diaporama Atelier Bilan Carbone - BUT3 MAE.pdf
