@@ -57,6 +57,7 @@ export function creerScene(conteneur) {
   scene.add(soleil, soleil.target);
 
   surQualite((n) => {
+    // les ombres sont gérées par le cycle jour/nuit (pas d'ombre la nuit)
     soleil.castShadow = n === 'haute';
     renderer.setPixelRatio(n === 'haute' ? Math.min(window.devicePixelRatio, 2) : 1);
   });

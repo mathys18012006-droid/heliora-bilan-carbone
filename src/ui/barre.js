@@ -1,6 +1,6 @@
 // Barre supérieure : titre et bouton qualité.
 import { qualite, definirQualite, surQualite } from '../core/qualite.js';
-import { temps } from '../core/temps.js';
+import { creerControlesTemps } from './controles-temps.js';
 
 export function creerBarre(app) {
   const barre = document.getElementById('barre');
@@ -10,7 +10,6 @@ export function creerBarre(app) {
       <span><strong>Héliora</strong> · Bilan Carbone® d'une ville utopique</span>
     </div>
     <div class="actions">
-      <span class="horloge" id="horloge" title="Heure à Héliora"></span>
       <span class="ips" id="ips" title="Images par seconde"></span>
       <button id="bouton-qualite" class="bouton" type="button"></button>
     </div>`;
@@ -21,8 +20,7 @@ export function creerBarre(app) {
   });
   bouton.addEventListener('click', () => definirQualite(qualite() === 'haute' ? 'basse' : 'haute'));
 
-  const horloge = barre.querySelector('#horloge');
-  app.surMiseAJour(() => { horloge.textContent = temps.texte(); });
+  creerControlesTemps(barre.querySelector('.actions'), app);
   const ips = barre.querySelector('#ips');
   setInterval(() => { ips.textContent = `${Math.round(app.ips())} img/s`; }, 1000);
 }

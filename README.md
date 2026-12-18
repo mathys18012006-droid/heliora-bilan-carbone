@@ -27,7 +27,11 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 
 ## La ville vivante
 
-- **Horloge** : la journée démarre à 8 h ; 1 heure à Héliora dure 15 secondes.
+- **Horloge et cycle jour/nuit** : la journée démarre à 8 h ; 1 heure à Héliora dure 15 secondes par défaut.
+  Le soleil se lève vers 6 h et se couche vers 20 h ; le soir, les fenêtres et les lampadaires s'allument
+  (davantage dans le quartier résidentiel en soirée, presque tout est éteint vers 2 h).
+- **Commandes du temps** (barre du haut) : bouton pause/lecture (ou touche **P**), curseur pour choisir
+  l'heure, curseur de vitesse (1 h = 60 s … 1 h = 2 s).
 - **Trafic** : le nombre de voitures, de vélos et de piétons respecte les parts modales de la fiche
   (voiture 35 %, transports en commun 25 %, marche 30 %, vélo 10 %), multipliées par l'affluence de l'heure
   (pointes à 8 h et 18 h, rues presque vides la nuit). Le panneau en bas à gauche affiche ces chiffres en direct.
@@ -48,6 +52,7 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 - `src/city/` : dessin du terrain, des routes, du tram, des quartiers, des étiquettes
 - `src/city/batiments/` : bâtiments de chaque quartier (un fichier par groupe), fenêtres et arbres
 - `src/agents/` : trafic et habitants (voitures, vélos, piétons, trams, bus, stationnement)
-- `src/scene/` : moteur de rendu (caméra, lumières, boucle d'animation)
+- `src/scene/` : moteur de rendu (caméra, lumières, boucle d'animation) et cycle jour/nuit
+- `src/city/eclairage.js` : éclairage public (lampadaires et halos)
 - `src/core/` : outils (géométrie, horloge de la ville, réglage de qualité)
 - `vendor/three/` : Three.js r187 (licence MIT)

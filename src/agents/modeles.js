@@ -16,6 +16,17 @@ export function geometrieVoiture() {
   return l.geometrie();
 }
 
+// Phares (avant, blancs) et feux arrière (rouges), visibles la nuit.
+export function geometriePhares() {
+  const l = new Lot();
+  const blanc = new THREE.Color('#fff6d8'), rouge = new THREE.Color('#ff2a2a');
+  for (const z of [-0.6, 0.6]) {
+    l.boite(2.1, 0.6, z - 0.22, 2.16, 0.85, z + 0.22, blanc);
+    l.boite(-2.16, 0.65, z - 0.2, -2.1, 0.85, z + 0.2, rouge);
+  }
+  return l.geometrie();
+}
+
 export function geometrieBus() {
   const l = new Lot();
   l.boite(-6, 0.45, -1.28, 6, 3.2, 1.28, BLANC);

@@ -10,6 +10,8 @@ import { creerBarre } from './ui/barre.js';
 import { creerAgents } from './agents/index.js';
 import { creerLegendeTrafic } from './ui/legende-trafic.js';
 import { temps } from './core/temps.js';
+import { creerEclairage } from './city/eclairage.js';
+import { creerJourNuit } from './scene/jourNuit.js';
 
 document.getElementById('message-lancement')?.remove();
 
@@ -20,7 +22,9 @@ creerTram(app.scene);
 app.quartiers = creerQuartiers(app.scene);
 app.batiments = creerBatiments(app);
 app.etiquettes = creerEtiquettes(app);
+app.eclairage = creerEclairage(app.scene);
 app.agents = creerAgents(app);
+app.jourNuit = creerJourNuit(app, app.eclairage);
 app.temps = temps;
 app.surMiseAJour((dt) => temps.avancer(dt));
 creerBarre(app);

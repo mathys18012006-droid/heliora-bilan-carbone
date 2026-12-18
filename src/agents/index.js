@@ -8,7 +8,7 @@ import { creerTransportsEnCommun } from './tc.js';
 import { creerStationnement } from './stationnement.js';
 import { creerFoules } from './foules.js';
 import {
-  geometrieVoiture, geometrieBus, geometrieModuleTram, geometrieVelo, geometriePieton, geometrieTete, COULEURS,
+  geometrieVoiture, geometriePhares, geometrieBus, geometrieModuleTram, geometrieVelo, geometriePieton, geometrieTete, COULEURS,
 } from './modeles.js';
 import { temps, affluence } from '../core/temps.js';
 import { surQualite } from '../core/qualite.js';
@@ -30,8 +30,11 @@ export function creerAgents(app) {
   const flottes = {
     voiture: {
       flotte: new Flotte('voiture', capacite, 11),
-      maillages: [new THREE.InstancedMesh(geoVoiture, matVehicule, capacite)],
-      couleurs: [palette(COULEURS.voitures)],
+      maillages: [
+        new THREE.InstancedMesh(geoVoiture, matVehicule, capacite),
+        new THREE.InstancedMesh(geometriePhares(), new THREE.MeshBasicMaterial({ vertexColors: true }), capacite),
+      ],
+      couleurs: [palette(COULEURS.voitures), null],
       part: 'voiture',
     },
     velo: {
@@ -54,7 +57,7 @@ export function creerAgents(app) {
     for (const m of f.maillages) {
       m.name = mode;
       m.count = 0;
-      m.castShadow = mode === 'voiture';
+      m.castShadow = mode === 'voiture' && m.material.isMeshStandardMaterial;
       m.frustumCulled = false; // les agents bougent : pas de boîte englobante fixe
       app.scene.add(m);
     }
@@ -93,9 +96,29 @@ export function creerAgents(app) {
 
   const stats = { voiture: 0, velo: 0, pieton: 0, tc: 0, rames: tc.nbRames(), bus: tc.nbBus() };
 
+  // Saut d'heure (curseur) : la population s'ajuste tout de suite, même en pause.
+  let heurePrecedente = temps.heure;
+  function reajuster(c) {
+    for (const [mode, f] of Object.entries(flottes)) {
+      const fl = f.flotte;
+      fl.cible = Math.min(capacite, c[mode]);
+      let actifs = fl.agents.filter((a) => a.actif);
+      for (const a of actifs.slice(fl.cible)) fl.arreter(a);
+      let n = Math.min(actifs.length, fl.cible);
+      for (const a of fl.agents) {
+        if (n >= fl.cible) break;
+        if (!a.actif && fl.lancer(a, temps.heure, true)) { fl.poser(a); n++; }
+      }
+      fl.actifs = n;
+    }
+  }
+
   app.surMiseAJour((dt, t) => {
     const pas = temps.pause ? 0 : dt;
     const c = cibles();
+    const saut = Math.abs(((temps.heure - heurePrecedente + 36) % 24) - 12) < 11.7; // écart > 0,3 h
+    heurePrecedente = temps.heure;
+    if (saut) reajuster(c);
     for (const [mode, f] of Object.entries(flottes)) {
       f.flotte.cible = Math.min(capacite, c[mode]);
       if (pas > 0) f.flotte.mettreAJour(pas, temps.heure);
@@ -116,5 +139,6 @@ export function creerAgents(app) {
     reinitialiserParts() { Object.assign(parts, PARTS_REFERENCE); },
     stationnement,
     flottes,
+    phares: flottes.voiture.maillages[1],
   };
 }

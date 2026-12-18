@@ -99,3 +99,14 @@ body { font-family: var(--police); color: var(--texte); font-size: 18px; }
 .ligne-mode .nombre { text-align: right; color: var(--texte-doux); font-variant-numeric: tabular-nums; }
 .panneau .note { margin: 8px 0 0; font-size: 13px; color: var(--texte-doux); line-height: 1.35; }
 #barre .horloge { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+
+/* --- Commandes du temps --- */
+.controles-temps { display: flex; align-items: center; gap: 14px; }
+.bouton-rond { width: 42px; height: 42px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.controles-temps.en-pause .horloge { animation: clignote 1s steps(2) infinite; }
+@keyframes clignote { 50% { opacity: 0.35; } }
+.curseur-heure, .curseur-vitesse { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.curseur-heure .horloge { font-size: 22px; line-height: 1; }
+.curseur-vitesse span { font-size: 14px; color: var(--texte-doux); line-height: 1.2; }
+.controles-temps input[type="range"] { width: 150px; accent-color: var(--accent); cursor: pointer; }
+.curseur-vitesse input[type="range"] { width: 110px; }

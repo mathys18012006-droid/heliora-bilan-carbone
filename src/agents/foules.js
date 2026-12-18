@@ -86,6 +86,7 @@ export function creerFoules(app, geoCorps, geoTete, couleurs) {
           relancer(a, h);
           a.u = rnd() * 0.9; // apparition en cours de chemin
         }
+        if (!voulu && dt === 0) { a.actif = false; continue; } // heure changée pendant la pause
         a.u += (a.v * dt) / a.l;
         if (a.u >= 1) {
           if (!voulu) { a.actif = false; continue; }
