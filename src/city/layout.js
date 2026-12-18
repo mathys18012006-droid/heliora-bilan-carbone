@@ -220,3 +220,15 @@ export const LIGNES_BUS = [
     trace: [[-200, 100], [200, 100]],
   },
 ];
+
+// Vrai si une ligne de tram emprunte le terre-plein de cette avenue.
+export function areteAvecTram(e) {
+  const mx = (e.a.x + e.b.x) / 2, mz = (e.a.z + e.b.z) / 2;
+  return LIGNES_TRAM.some((l) => l.trace.some((p, i) => {
+    if (i === 0) return false;
+    const [ax, az] = l.trace[i - 1], [bx, bz] = p;
+    const surX = az === bz && Math.abs(mz - az) < 1 && mx >= Math.min(ax, bx) - 1 && mx <= Math.max(ax, bx) + 1;
+    const surZ = ax === bx && Math.abs(mx - ax) < 1 && mz >= Math.min(az, bz) - 1 && mz <= Math.max(az, bz) + 1;
+    return surX || surZ;
+  }));
+}

@@ -32,6 +32,7 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 - `src/config/groupes.js` : noms et couleurs des groupes
 - `src/city/layout.js` : plan de la ville (quartiers, routes, tram, bus)
 - `src/city/` : dessin du terrain, des routes, du tram, des quartiers, des étiquettes
+- `src/city/batiments/` : bâtiments de chaque quartier (un fichier par groupe), fenêtres et arbres
 - `src/scene/` : moteur de rendu (caméra, lumières, boucle d'animation)
 - `src/core/` : outils (géométrie, réglage de qualité)
 - `vendor/three/` : Three.js r187 (licence MIT)

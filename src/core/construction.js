@@ -75,6 +75,70 @@ export class Lot {
     this.pave(x0, zm, x1, zm, Math.abs(z1 - z0), y0, y1, couleur);
   }
 
+  // Face plane (3 ou 4 points [x,y,z]) ; « dehors » = vecteur indiquant le côté visible.
+  // L'ordre des sommets est corrigé automatiquement.
+  face(points, dehors, couleur) {
+    let [a, b, c] = points;
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    if (n[0] * dehors[0] + n[1] * dehors[1] + n[2] * dehors[2] < 0) {
+      points = points.slice().reverse();
+      n = n.map((x) => -x);
+    }
+    const l = Math.hypot(n[0], n[1], n[2]) || 1;
+    n = n.map((x) => x / l);
+    if (points.length === 4) { this.quad(points[0], points[1], points[2], points[3], n, couleur); return; }
+    const i = this.nbSommets;
+    for (const p of points) {
+      this.pos.push(p[0], p[1], p[2]);
+      this.nor.push(n[0], n[1], n[2]);
+      if (couleur) this.col.push(couleur.r, couleur.g, couleur.b); else this.col.push(1, 1, 1);
+    }
+    if (couleur) this.avecCouleurs = true;
+    this.idx.push(i, i + 1, i + 2);
+  }
+
+  // Toit à deux pans posé sur le rectangle, faîtage parallèle au plus grand côté.
+  toitDeuxPans(x0, z0, x1, z1, y, h, couleur, debord = 0.4) {
+    x0 -= debord; z0 -= debord; x1 += debord; z1 += debord;
+    if (x1 - x0 >= z1 - z0) {
+      const zm = (z0 + z1) / 2, H = y + h;
+      this.face([[x0, y, z0], [x1, y, z0], [x1, H, zm], [x0, H, zm]], [0, 1, -1], couleur);
+      this.face([[x0, y, z1], [x1, y, z1], [x1, H, zm], [x0, H, zm]], [0, 1, 1], couleur);
+      this.face([[x0, y, z0], [x0, y, z1], [x0, H, zm]], [-1, 0, 0], couleur);
+      this.face([[x1, y, z0], [x1, y, z1], [x1, H, zm]], [1, 0, 0], couleur);
+    } else {
+      const xm = (x0 + x1) / 2, H = y + h;
+      this.face([[x0, y, z0], [x0, y, z1], [xm, H, z1], [xm, H, z0]], [-1, 1, 0], couleur);
+      this.face([[x1, y, z0], [x1, y, z1], [xm, H, z1], [xm, H, z0]], [1, 1, 0], couleur);
+      this.face([[x0, y, z0], [x1, y, z0], [xm, H, z0]], [0, 0, -1], couleur);
+      this.face([[x0, y, z1], [x1, y, z1], [xm, H, z1]], [0, 0, 1], couleur);
+    }
+  }
+
+  // Pyramide (toit de beffroi, tas de copeaux…).
+  pyramide(x0, z0, x1, z1, y, h, couleur) {
+    const s = [(x0 + x1) / 2, y + h, (z0 + z1) / 2];
+    this.face([[x0, y, z0], [x1, y, z0], s], [0, 1, -1], couleur);
+    this.face([[x1, y, z0], [x1, y, z1], s], [1, 1, 0], couleur);
+    this.face([[x1, y, z1], [x0, y, z1], s], [0, 1, 1], couleur);
+    this.face([[x0, y, z1], [x0, y, z0], s], [-1, 1, 0], couleur);
+  }
+
+  // Cylindre à facettes (cheminées, silos).
+  cylindre(x, z, r, y0, y1, couleur, segments = 10) {
+    const P = (k, y) => {
+      const a = (k / segments) * Math.PI * 2;
+      return [x + Math.cos(a) * r, y, z + Math.sin(a) * r];
+    };
+    for (let k = 0; k < segments; k++) {
+      const a = ((k + 0.5) / segments) * Math.PI * 2;
+      this.face([P(k, y0), P(k + 1, y0), P(k + 1, y1), P(k, y1)], [Math.cos(a), 0, Math.sin(a)], couleur);
+      this.face([[x, y1, z], P(k, y1), P(k + 1, y1)], [0, 1, 0], couleur);
+    }
+  }
+
   geometrie() {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
