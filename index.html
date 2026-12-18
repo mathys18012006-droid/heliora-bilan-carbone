@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Héliora — Bilan Carbone® d'une ville utopique</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene"></div>
+  <header id="barre"></header>
+
+  <div id="message-lancement" class="message-lancement">
+    <h1>Héliora</h1>
+    <p>Chargement de la ville…</p>
+    <p class="aide">Si ce message reste affiché, la page a sans doute été ouverte en double-cliquant
+      sur le fichier. Lancez plutôt un petit serveur dans le dossier du projet&nbsp;:
+      <code>python -m http.server</code>, puis ouvrez <code>http://localhost:8000</code>.</p>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

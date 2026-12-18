@@ -1,0 +1,3 @@
+Three.js r187 (0.187.0), copié depuis le paquet npm officiel « three ».
+Licence MIT : voir LICENSE.
+Fichiers : build/three.module.js, build/three.core.js et quelques addons (examples/jsm).
