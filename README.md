@@ -33,6 +33,8 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
   (pointes à 8 h et 18 h, rues presque vides la nuit). Le panneau en bas à gauche affiche ces chiffres en direct.
 - **Destinations selon l'heure** : étudiants vers le campus le matin, clients vers le centre commercial
   l'après-midi, retour vers le quartier résidentiel le soir.
+- **Foules** : étudiants qui affluent dans les allées du campus le matin, clients qui convergent vers
+  l'entrée du centre commercial l'après-midi.
 - **Tram A et B** : rames de 3 modules qui s'arrêtent à chaque station (pas de service de 0 h 30 à 5 h).
 - **Bus 1, 2 et 3** : arrêts aux abribus, à la couleur de leur ligne.
 - **Parkings** : le remplissage suit l'heure (centre commercial plein l'après-midi, parking relais en journée).

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { Flotte } from './circulation.js';
 import { creerTransportsEnCommun } from './tc.js';
 import { creerStationnement } from './stationnement.js';
+import { creerFoules } from './foules.js';
 import {
   geometrieVoiture, geometrieBus, geometrieModuleTram, geometrieVelo, geometriePieton, geometrieTete, COULEURS,
 } from './modeles.js';
@@ -62,8 +63,10 @@ export function creerAgents(app) {
   const tc = creerTransportsEnCommun(app, { moduleTram: geometrieModuleTram(), bus: geometrieBus() });
   const stationnement = creerStationnement(app, app.batiments.registre.places, geoVoiture);
 
+  const foules = creerFoules(app, geometriePieton(), geometrieTete(), [palette(COULEURS.vetements), palette(COULEURS.peaux)]);
+
   let total = DEPLACEMENTS.haute;
-  surQualite((n) => { total = DEPLACEMENTS[n]; });
+  surQualite((n) => { total = DEPLACEMENTS[n]; foules.echelle(n === 'haute' ? 1 : 0.45); });
 
   const cibles = () => {
     const a = affluence(temps.heure);
@@ -101,6 +104,7 @@ export function creerAgents(app) {
     }
     stats.tc = c.tc;
     if (pas > 0) tc.mettreAJour(pas, temps.heure);
+    stats.foules = foules.mettreAJour(pas, temps.heure, t);
     stationnement.mettreAJour(temps.heure);
   });
 
