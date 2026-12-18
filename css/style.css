@@ -110,3 +110,14 @@ body { font-family: var(--police); color: var(--texte); font-size: 18px; }
 .curseur-vitesse span { font-size: 14px; color: var(--texte-doux); line-height: 1.2; }
 .controles-temps input[type="range"] { width: 150px; accent-color: var(--accent); cursor: pointer; }
 .curseur-vitesse input[type="range"] { width: 110px; }
+
+/* --- Carte carbone --- */
+.panneau-carte { right: 16px; bottom: 16px; width: 330px; }
+.ligne-carte { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; font-size: 17px; padding: 2px 0; }
+.ligne-carte .pastille { width: 16px; height: 16px; border-radius: 4px; }
+.degrade { height: 12px; border-radius: 6px; margin-top: 10px; background: linear-gradient(to right, #fff3c4, #fdc87a, #f58b4c, #d9442f, #8e1b1b); }
+.degrade-legende { display: flex; justify-content: space-between; font-size: 13px; color: var(--texte-doux); }
+.badge-provisoire {
+  display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffb300; color: #1a1200; text-transform: uppercase; letter-spacing: 0.03em;
+}

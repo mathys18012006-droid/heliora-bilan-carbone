@@ -12,6 +12,11 @@ import { creerLegendeTrafic } from './ui/legende-trafic.js';
 import { temps } from './core/temps.js';
 import { creerEclairage } from './city/eclairage.js';
 import { creerJourNuit } from './scene/jourNuit.js';
+import { creerFumees } from './energie/fumees.js';
+import { creerEoliennes } from './energie/eoliennes.js';
+import { creerSolaire } from './energie/solaire.js';
+import { creerReseauChaleur } from './energie/reseau-chaleur.js';
+import { creerCarteCarbone } from './energie/carte-carbone.js';
 
 document.getElementById('message-lancement')?.remove();
 
@@ -25,6 +30,13 @@ app.etiquettes = creerEtiquettes(app);
 app.eclairage = creerEclairage(app.scene);
 app.agents = creerAgents(app);
 app.jourNuit = creerJourNuit(app, app.eclairage);
+app.energie = {
+  fumees: creerFumees(app, app.batiments.registre.cheminees),
+  eoliennes: creerEoliennes(app),
+  solaire: creerSolaire(app),
+  reseauChaleur: creerReseauChaleur(app),
+};
+app.carteCarbone = creerCarteCarbone(app);
 app.temps = temps;
 app.surMiseAJour((dt) => temps.avancer(dt));
 creerBarre(app);

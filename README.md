@@ -43,6 +43,20 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 - **Bus 1, 2 et 3** : arrêts aux abribus, à la couleur de leur ligne.
 - **Parkings** : le remplissage suit l'heure (centre commercial plein l'après-midi, parking relais en journée).
 
+## L'énergie
+
+Les installations d'énergie sont dans le quartier du groupe 5 (alimentation, déchets, services) :
+
+- **Incinérateur** (valorisation énergétique) et **chaufferie** : leurs cheminées fument, plus fort en hiver
+  et aux heures de chauffe. Les cheminées des logements et des maisons fument aussi, plus discrètement.
+  Les fumées suivent un vent d'ouest.
+- **Réseau de chaleur** : tuyaux dessinés sous les avenues, de l'incinérateur et de la chaufferie vers
+  le quartier résidentiel ; des pulsations lumineuses montrent la chaleur qui circule (mieux visibles la nuit).
+- **Parc éolien** : 6 éoliennes au sud-est de la ville, rotors face au vent, feux rouges clignotants la nuit.
+- **Panneaux solaires** : environ 35 % des toits plats sont équipés.
+- **Carte carbone** : vue qui colore chaque quartier selon ses émissions. Elle sera activable à l'étape
+  suivante, quand les données des groupes seront branchées.
+
 ## Arborescence
 
 - `index.html` : page principale
@@ -54,5 +68,6 @@ Ouvrir `index.html` par double-clic ne fonctionne pas : le navigateur bloque les
 - `src/agents/` : trafic et habitants (voitures, vélos, piétons, trams, bus, stationnement)
 - `src/scene/` : moteur de rendu (caméra, lumières, boucle d'animation) et cycle jour/nuit
 - `src/city/eclairage.js` : éclairage public (lampadaires et halos)
+- `src/energie/` : fumées, éoliennes, panneaux solaires, réseau de chaleur, carte carbone
 - `src/core/` : outils (géométrie, horloge de la ville, réglage de qualité)
 - `vendor/three/` : Three.js r187 (licence MIT)
